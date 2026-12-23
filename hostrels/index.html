@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayFinder - PG & Hostel Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Stay<span>Finder</span></h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#stays">Find PG</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button onclick="openLogin()">Login / Sign Up</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find Your Perfect <span>Stay</span></h1>
+        <p>Discover comfortable PGs and hostels at affordable prices.</p>
+        <a href="#stays" class="main-btn">Explore PGs</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1000" alt="Bedroom">
+</section>
+
+<section class="search-section">
+    <input type="text" id="location" placeholder="Enter city or location">
+
+    <select id="type">
+        <option value="All">All Types</option>
+        <option value="PG">PG</option>
+        <option value="Hostel">Hostel</option>
+    </select>
+
+    <select id="budget">
+        <option value="999999">Any Budget</option>
+        <option value="5000">Below ₹5,000</option>
+        <option value="8000">Below ₹8,000</option>
+        <option value="12000">Below ₹12,000</option>
+        <option value="15000">Below ₹15,000</option>
+    </select>
+
+    <button onclick="filterPG()">Search</button>
+</section>
+
+<section class="listings" id="stays">
+    <h2>Available PGs & Hostels</h2>
+    <p>Find your comfortable room</p>
+
+    <div class="pg-container" id="pgContainer"></div>
+</section>
+
+<section class="about" id="about">
+    <h2>How It Works</h2>
+
+    <div class="steps">
+        <div>
+            <h3>01. Explore</h3>
+            <p>Search different PGs and hostels.</p>
+        </div>
+
+        <div>
+            <h3>02. Check Details</h3>
+            <p>View room images, rent and facilities.</p>
+        </div>
+
+        <div>
+            <h3>03. Contact Owner</h3>
+            <p>Call the owner directly to confirm booking.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>StayFinder</h2>
+    <p>Find your stay. Feel at home.</p>
+    <p>© 2026 StayFinder. Demo website.</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLogin()">×</span>
+
+        <h2>User Login</h2>
+
+        <form id="loginForm">
+            <label>Full Name</label>
+            <input type="text" id="username" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile"
+                   pattern="[6-9][0-9]{9}"
+                   maxlength="10" required>
+
+            <label>Aadhaar Reference (Last 4 Digits Only)</label>
+            <input type="text" id="aadhaar"
+                   pattern="[0-9]{4}" maxlength="4">
+
+            <p class="privacy">
+                Do not enter your full Aadhaar number or upload
+                Aadhaar images. This demo does not store Aadhaar details.
+            </p>
+
+            <button type="submit">Continue</button>
+        </form>
+    </div>
+</div>
+
+<!-- PG DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content details-content">
+        <span class="close" onclick="closeDetails()">×</span>
+        <div id="details"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
